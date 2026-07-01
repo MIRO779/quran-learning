@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahap 3: Tadabbur Al-Fatihah - Celik Arab</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #d4af37;
+            --bg-body: #f9f9f9;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --border-color: #dddddd;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #2d7d5f;
+            --secondary-color: #f3c63f;
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 20px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+
+        .selector-box {
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .verse-display-card {
+            background-color: #fcf8f2;
+            border: 2px solid #e6dbca;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        [data-theme="dark"] .verse-display-card {
+            background-color: #221e16;
+            border-color: #4a3e2b;
+        }
+
+        .quran-verse {
+            font-family: 'Traditional Arabic', 'Meiryo', sans-serif;
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            direction: rtl;
+            cursor: pointer;
+        }
+        .quran-verse:hover {
+            color: var(--secondary-color);
+        }
+
+        .translation {
+            font-style: italic;
+            color: var(--text-main);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 40px 0;
+        }
+
+        .breakdown-table th, .breakdown-table td {
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .breakdown-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .arabic-word-cell {
+            font-family: 'Traditional Arabic', 'Meiryo', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .arabic-word-cell:hover {
+            color: var(--secondary-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            margin-top: 5px;
+        }
+        .badge-lvl1 { background-color: #2b6cb0; }
+        .badge-lvl2 { background-color: #b7791f; }
+        .badge-new { background-color: #4a5568; }
+
+        .quiz-section {
+            background: var(--bg-body);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            background-color: #e8f0ec;
+        }
+        [data-theme="dark"] .option-btn:hover {
+            background-color: #1a2e26;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f5e9;
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .option-btn.wrong {
+            background-color: #ffebee;
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">← Kembali ke Laman Utama</a>
+    </nav>
+
+    <div class="container">
+        <h1>Tahap 3: Aplikasi Praktikal Tadabbur (Surah Al-Fatihah)</h1>
+        <p>Sila pilih ayat daripada Surah Al-Fatihah untuk membedah perkataan demi perkataan. Klik ayat atau kalimah untuk mendengar sebutan! 🔊</p>
+
+        <div class="selector-box">
+            <label for="verse-select"><strong>Pilih Ayat:</strong></label>
+            <select id="verse-select" onchange="loadVerseAnalysis()">
+                <option value="0">Ayat 1</option>
+                <option value="1">Ayat 2</option>
+                <option value="2">Ayat 3</option>
+                <option value="3">Ayat 4</option>
+                <option value="4">Ayat 5</option>
+                <option value="5">Ayat 6</option>
+                <option value="6">Ayat 7</option>
+            </select>
+        </div>
+
+        <div class="verse-display-card">
+            <div class="quran-verse" id="full-verse-text" onclick="playAudio(this.innerText)">---</div>
+            <div class="translation" id="full-verse-translation">---</div>
+        </div>
+
+        <h2>Pecahan Kalimah (Word Breakdown)</h2>
+        <table class="breakdown-table">
+            <thead>
+                <tr>
+                    <th>Kalimah (Arab)</th>
+                    <th>Sebutan</th>
+                    <th>Maksud Khas</th>
+                    <th>Analisis & Kaitan Silibus</th>
+                </tr>
+            </thead>
+            <tbody id="breakdown-tbody">
+                <!-- Injected dynamically -->
+            </tbody>
+        </table>
+
+        <section class="quiz-section">
+            <h2>Uji Kefahaman Konteks Al-Fatihah 🕋</h2>
+            <p>Sistem membina soalan interaktif daripada keseluruhan surah:</p>
+            
+            <div id="quiz-box">
+                <h3 id="question-text" style="margin-top:0;">---</h3>
+                <div class="options-grid" id="options-container">
+                    <!-- Dynamic Answer Buttons -->
+                </div>
+            </div>
+            <div class="score-display" id="score-box"></div>
+        </section>
+
+        <a href="index.html" class="back-btn">← Selesai Mengaji, Balik Rumah</a>
+    </div>
+
+    <script>
+        const alFatihahData = [
+            {
+                verseNum: 1,
+                arabic: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                translation: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
+                breakdown: [
+                    { word: "بِسْمِ", translit: "Bismi", malay: "Dengan nama", type: "new", notes: "Gabungan kata sendi 'Bi' (Dengan) + 'Ism' (Nama)." },
+                    { word: "ٱللَّهِ", translit: "Illahi", malay: "Allah", type: "lvl1", notes: "Kosa Kata Tahap 1. Kata nama agung (Lafzu Jalalah)." },
+                    { word: "ٱلرَّحْمَٰنِ", translit: "Ar-Rahman", malay: "Yang Maha Pengasih", type: "new", notes: "Sifat Allah. Membawa maksud rahmat yang sangat luas." },
+                    { word: "ٱلرَّحِيمِ", translit: "Ar-Rahim", malay: "Yang Maha Penyayang", type: "new", notes: "Sifat Allah. Rahmat yang berterusan untuk hamba-Nya." }
+                ]
+            },
+            {
+                verseNum: 2,
+                arabic: "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+                translation: "Segala puji bagi Allah, Tuhan seluruh alam.",
+                breakdown: [
+                    { word: "ٱلْحَمْدُ", translit: "Al-hamdu", malay: "Segala puji", type: "new", notes: "Bermula dengan 'Al' bermaksud pujian itu khusus & mutlak." },
+                    { word: "لِلَّهِ", translit: "Lillahi", malay: "Bagi Allah", type: "lvl1", notes: "Gabungan kata sendi 'Li' (Bagi/Untuk) + 'Allah'." },
+                    { word: "رَبِّ", translit: "Rabbi", malay: "Tuhan / Pemelihara", type: "new", notes: "Pencipta yang mentadbir dan menjaga makhluk." },
+                    { word: "ٱلْعَٰلَمِينَ", translit: "Al-'Aalamiin", malay: "Sekalian alam", type: "new", notes: "Merujuk kepada seluruh alam makhluk (manusia, jin, alam)." }
+                ]
+            },
+            {
+                verseNum: 3,
+                arabic: "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                translation: "Yang Maha Pengasih, Maha Penyayang.",
+                breakdown: [
+                    { word: "ٱلرَّحْمَٰنِ", translit: "Ar-Rahman", malay: "Yang Maha Pengasih", type: "new", notes: "Diulang sekali lagi bagi menegaskan sifat kasih sayang-Nya." },
+                    { word: "ٱلرَّحِيمِ", translit: "Ar-Rahim", malay: "Yang Maha Penyayang", type: "new", notes: "Rahmat-Nya mendahului kemurkaan-Nya." }
+                ]
+            },
+            {
+                verseNum: 4,
+                arabic: "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+                translation: "Pemilik atau Raja pada Hari Pembalasan.",
+                breakdown: [
+                    { word: "مَٰلِكِ", translit: "Maaliki", malay: "Pemilik / Raja", type: "new", notes: "Yang mempunyai kuasa penuh atas segala sesuatu." },
+                    { word: "يَوْمِ", translit: "Yaumi", malay: "Hari", type: "lvl1", notes: "Kosa Kata Tahap 1. Merujuk kepada jangka masa atau hari tertentu." },
+                    { word: "ٱلدِّينِ", translit: "Ad-Diin", malay: "Pembalasan / Agama", type: "new", notes: "Dalam konteks ayat ini bermaksud Hari Pengadilan & Pembalasan." }
+                ]
+            },
+            {
+                verseNum: 5,
+                arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                translation: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan.",
+                breakdown: [
+                    { word: "إِيَّاكَ", translit: "Iyyaaka", malay: "Hanya kepada Engkau", type: "new", notes: "Penegasan tauhid. Meletakkan objek di depan bermaksud 'Eksklusif'." },
+                    { word: "نَعْبُدُ", translit: "Na'budu", malay: "Kami menyembah", type: "lvl2", notes: "Kata Kerja (Fi'il Mudhari'). Huruf Nun (نـ) di depan bermaksud 'Kami'." },
+                    { word: "وَ", translit: "Wa", malay: "Dan", type: "lvl1", notes: "Kosa Kata Tahap 1. Kata hubung paling popular." },
+                    { word: "نَسْتَعِينُ", translit: "Nasta'iin", malay: "Kami mohon tolong", type: "lvl2", notes: "Kata Kerja. Suffix/Prefix Nun (نـ) di depan bermaksud 'Kami'." }
+                ]
+            },
+            {
+                verseNum: 6,
+                arabic: "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+                translation: "Bimbinglah kami ke jalan yang lurus.",
+                breakdown: [
+                    { word: "ٱهْدِ", translit: "Ihdi", malay: "Berilah petunjuk / Bimbinglah", type: "new", notes: "Kata Perintah (Fi'il Amr) memohon hidayah." },
+                    { word: "نَا", translit: "Naa", malay: "Kami", type: "lvl2", notes: "Imbuhan hujung Tahap 2 yang membawa maksud 'Kami'." },
+                    { word: "ٱلصِّرَٰطَ", translit: "As-Siraat", malay: "Jalan", type: "new", notes: "Kata nama yang menunjukkan laluan yang jelas." },
+                    { word: "ٱلْمُسْتَقِيمَ", translit: "Al-Mustaqiim", malay: "Yang lurus", type: "new", notes: "Jalan yang tiada bengkak-bengkok, jalan kebenaran." }
+                ]
+            },
+            {
+                verseNum: 7,
+                arabic: "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّالِّينَ",
+                translation: "(Iaitu) jalan orang-orang yang telah Engkau beri nikmat kepada mereka; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.",
+                breakdown: [
+                    { word: "ٱلَّذِينَ", translit: "Alladzina", malay: "Orang-orang yang", type: "lvl1", notes: "Kosa Kata Asas Tahap 1." },
+                    { word: "أَنْعَمْتَ", translit: "An'amta", malay: "Engkau telah beri nikmat", type: "lvl2", notes: "Kata Kerja Lampau Tahap 2. Akhiran 'Ta' (تَ) bermaksud 'Engkau'." },
+                    { word: "عَلَيْهِمْ", translit: "‘Alaihim", malay: "Ke atas mereka", type: "lvl1", notes: "Gabungan kata sendi 'Ala' (Atas) + 'Hum' (Mereka) dari Tahap 1." },
+                    { word: "غَيْرِ", translit: "Ghairi", malay: "Bukan / Selain", type: "new", notes: "Kata penafian." },
+                    { word: "ٱلضَّالِّينَ", translit: "Ad-Daalliin", malay: "Orang-orang yang sesat", type: "new", notes: "Kata nama jamak (ramai) merujuk kepada yang menyimpang." }
+                ]
+            }
+        ];
+
+        function playAudio(text) {
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'ar-SA';
+            window.speechSynthesis.speak(msg);
+        }
+
+        function loadVerseAnalysis() {
+            const index = document.getElementById("verse-select").value;
+            const data = alFatihahData[index];
+
+            document.getElementById("full-verse-text").innerText = data.arabic;
+            document.getElementById("full-verse-translation").innerText = data.translation;
+
+            const tbody = document.getElementById("breakdown-tbody");
+            tbody.innerHTML = "";
+
+            data.breakdown.forEach(item => {
+                let badgeHTML = "";
+                if (item.type === "lvl1") badgeHTML = `<br><span class="badge badge-lvl1">Tahap 1 Covered</span>`;
+                if (item.type === "lvl2") badgeHTML = `<br><span class="badge badge-lvl2">Tahap 2 Rule</span>`;
+                if (item.type === "new") badgeHTML = `<br><span class="badge badge-new">Kamus Baru</span>`;
+
+                tbody.innerHTML += `<tr>
+                    <td class="arabic-word-cell" onclick="playAudio('${item.word}')">${item.word} 🔊</td>
+                    <td><strong>${item.translit}</strong></td>
+                    <td>${item.malay}</td>
+                    <td style="text-align:left; font-size:0.9rem; color: var(--text-main); opacity: 0.8;">${item.notes}${badgeHTML}</td>
+                </tr>`;
+            });
+        }
+
+        const comprehensiveQuizData = [
+            { q: "Apakah maksud perkataan 'نَعْبُدُ' (Na'budu) dan kenapa ia bermula dengan huruf Nun?", a: ["Kami menyembah, kerana Nun bermaksud Kami", "Saya menyembah, kerana Nun bermaksud Saya", "Dia menyembah", "Kamu menyembah"], c: 0 },
+            { q: "Di dalam Al-Fatihah, di manakah kita berjumpa kosa kata Tahap 1 'ٱلَّذِينَ' (Alladzina)?", a: ["Ayat pertama", "Ayat terakhir (Ayat 7)", "Ayat ke-3", "Tiada dalam Al-Fatihah"], c: 1 },
+            { q: "Apakah maksud perkataan 'يَوْم' (Yaum) yang terdapat pada ayat ke-4?", a: ["Buku", "Hari", "Malam", "Raja"], c: 1 },
+            { q: "Imbuhan akhiran 'Ta' (تَ) pada kalimah 'أَنْعَمْتَ' merujuk kepada siapa?", a: ["Mereka", "Saya", "Engkau (Allah)", "Kami"], c: 2 }
+        ];
+
+        let currentQIdx = 0;
+        let score = 0;
+
+        function initQuiz() {
+            const savedTheme = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+
+            currentQIdx = 0;
+            score = 0;
+            document.getElementById("quiz-box").style.display = "block";
+            document.getElementById("score-box").style.display = "none";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQIdx >= comprehensiveQuizData.length) {
+                document.getElementById("question-text").innerText = "Tahniah! Silibus Tamat!";
+                document.getElementById("options-container").innerHTML = "";
+                
+                // SAVE COMPLETION STATE HERE
+                localStorage.setItem("quiz_lvl3_complete", "true");
+
+                const scoreBox = document.getElementById("score-box");
+                scoreBox.style.display = "block";
+                scoreBox.innerHTML = `Luar biasa! Skor Penilaian Tadabbur anda: <strong>${score} / ${comprehensiveQuizData.length}</strong>.<br><br>Selesai sudah modul pembelajaran interaktif anda! 🕋🚀`;
+                return;
+            }
+
+            const currentData = comprehensiveQuizData[currentQIdx];
+            document.getElementById("question-text").innerText = `Soalan ${currentQIdx + 1}: ${currentData.q}`;
+            
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            currentData.options = [...currentData.a];
+            currentData.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.classList.add("option-btn");
+                button.innerText = option;
+                button.onclick = () => checkAnswer(index, currentData.c, button);
+                container.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex, clickedButton) {
+            const buttons = document.getElementById("options-container").querySelectorAll(".option-btn");
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                clickedButton.classList.add("correct");
+                score++;
+            } else {
+                clickedButton.classList.add("wrong");
+                buttons[correctIndex].classList.add("correct");
+            }
+
+            setTimeout(() => {
+                currentQIdx++;
+                loadQuestion();
+            }, 2000);
+        }
+
+        window.onload = () => {
+            loadVerseAnalysis();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>

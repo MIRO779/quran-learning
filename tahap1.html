@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahap 1: Kosa Kata Makro - Celik Arab</title>
+
+    <style>
+
+/* Paste this snippet inside your CSS to support Dark Mode seamlessly across pages */
+[data-theme="dark"] {
+    --bg-body: #121212; --bg-card: #1e1e1e; --text-main: #e0e0e0; --border-color: #333333;
+}
+body { background-color: var(--bg-body); color: var(--text-main); }
+.vocabulary-table td { color: var(--text-main); border-color: var(--border-color); }
+.audio-icon { cursor: pointer; margin-left: 8px; font-size: 1.2rem; vertical-align: middle; }
+
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #d4af37;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 20px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+        }
+
+        /* Tabs Styling */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            border-radius: 4px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .vocabulary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 40px 0;
+        }
+
+        .vocabulary-table th, .vocabulary-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .vocabulary-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Meiryo', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* Quiz Styling */
+        .quiz-section {
+            background: #f0f4f1;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .quiz-arabic {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            margin: 15px 0;
+            color: var(--primary-color);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #ccc;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            background-color: #e8f0ec;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f5e9;
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .option-btn.wrong {
+            background-color: #ffebee;
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">← Kembali ke Laman Utama</a>
+    </nav>
+
+    <div class="container">
+        <h1>Tahap 1: Kamus Makro Kosa Kata Al-Quran</h1>
+        <p>Sistem kami memuatkan kosa kata terus daripada pangkalan data kamus mini. Klik tab di bawah untuk menapis kategori perkataan:</p>
+
+        <!-- Category Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('all')">Semua Perkataan</button>
+            <button class="tab-btn" onclick="switchTab('isim')">Kata Nama (Isim)</button>
+            <button class="tab-btn" onclick="switchTab('dhamir')">Kata Ganti Nama</button>
+            <button class="tab-btn" onclick="switchTab('harf')">Kata Sendi / Hubung</button>
+        </div>
+
+        <!-- Dynamic Vocabulary Table -->
+        <table class="vocabulary-table">
+            <thead>
+                <tr>
+                    <th>Perkataan (Arab)</th>
+                    <th>Sebutan</th>
+                    <th>Maksud (Bahasa Melayu)</th>
+                    <th>Nota / Info Tambahan</th>
+                </tr>
+            </thead>
+            <tbody id="vocab-table-body">
+                <!-- JS will insert rows here -->
+            </tbody>
+        </table>
+
+        <!-- Interactive Quiz Section -->
+        <section class="quiz-section">
+            <h2>Uji Ingatan Anda (Mod Rawak) 🧠</h2>
+            <p>Sistem menjana soalan secara rawak daripada kamus makro di atas:</p>
+            
+            <div id="quiz-box">
+                <span id="question-number">Soalan 1 daripada 5</span>
+                <span class="quiz-arabic" id="arabic-word">---</span>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Dynamic choices -->
+                </div>
+            </div>
+
+            <div class="score-display" id="score-box"></div>
+        </section>
+
+        <a href="index.html" class="back-btn">← Selesai Mengaji, Balik Rumah</a>
+    </div>
+
+    <script>
+
+function playAudio(text) {
+    const msg = new SpeechSynthesisUtterance();
+    msg.text = text;
+    msg.lang = 'ar-SA'; // Tells the browser engine to use classical Arabic phonetics
+    window.speechSynthesis.speak(msg);
+}
+
+        // Local Dictionary Database (JSON-like Array)
+        const quranDictionary = [
+            { word: "الله", translit: "Allah", malay: "Allah", category: "isim", notes: "Perkataan paling banyak diulang (2,699 kali)" },
+            { word: "كِتَاب", translit: "Kitab", malay: "Buku / Kitab", category: "isim", notes: "Merujuk kepada Al-Quran atau wahyu tertulis" },
+            { word: "يَوْم", translit: "Yaum", malay: "Hari", category: "isim", notes: "Sering digabungkan seperti 'Yaumuddin' (Hari Pembalasan)" },
+            
+            { word: "هُوَ", translit: "Huwa", malay: "Dia (Lelaki)", category: "dhamir", notes: "Kata ganti nama ketiga tunggal" },
+            { word: "هُمْ", translit: "Hum", malay: "Mereka", category: "dhamir", notes: "Merujuk kepada kumpulan ramai lelaki/campuran" },
+            { word: "أَنْتَ", translit: "Anta", malay: "Kamu (Lelaki)", category: "dhamir", notes: "Digunakan apabila bercakap terus kepada seseorang" },
+            { word: "نَحْنُ", translit: "Nahnu", malay: "Kami / Kita", category: "dhamir", notes: "Kata ganti nama kumpulan pertama" },
+            
+            { word: "فِي", translit: "Fi", malay: "Dalam / Di dalam", category: "harf", notes: "Menunjukkan tempat atau keadaan" },
+            { word: "مِنْ", translit: "Min", malay: "Daripada / Dari", category: "harf", notes: "Menunjukkan permulaan tempat/waktu" },
+            { word: "عَلَى", translit: "‘Ala", malay: "Ke atas / Di atas", category: "harf", notes: "Seperti dalam 'Assalamualaikum'" },
+            { word: "إِلَى", translit: "Ila", malay: "Kepada / Ke", category: "harf", notes: "Menunjukkan hala tuju" },
+            { word: "ٱلَّذِينَ", translit: "Alladzina", malay: "Orang-orang yang", category: "harf", notes: "Kata hubung untuk merujuk kepada kumpulan" }
+        ];
+
+        // --- 1. RENDER VOCABULARY TABLE DYNAMICALLY ---
+        function renderTable(filter = "all") {
+            const tbody = document.getElementById("vocab-table-body");
+            tbody.innerHTML = "";
+
+            const filteredData = filter === "all" 
+                ? quranDictionary 
+                : quranDictionary.filter(item => item.category === filter);
+
+            filteredData.forEach(item => {
+               const row = `<tr>
+    <td class="arabic-text" onclick="playAudio('${item.word}')" style="cursor:pointer;">
+        ${item.word} 🔊
+    </td>
+    <td><strong>${item.translit}</strong></td>
+    <td>${item.malay}</td>
+    <td style="text-align: left; font-size: 0.9rem; color: #777;">${item.notes}</td>
+</tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function switchTab(category) {
+            // Update tab UI styling
+            const tabs = document.querySelectorAll(".tab-btn");
+            tabs.forEach(tab => tab.classList.remove("active"));
+            event.target.classList.add("active");
+
+            // Rerender table data
+            renderTable(category);
+        }
+
+        // --- 2. GENERATE RANDOMIZED QUIZ ---
+        let currentQuizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function initQuiz() {
+            // Shuffle dictionary and take 5 random words for a quick session
+            const shuffled = [...quranDictionary].sort(() => 0.5 - Math.random());
+            currentQuizQuestions = shuffled.slice(0, 5);
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            document.getElementById("quiz-box").style.display = "block";
+            document.getElementById("score-box").style.display = "none";
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+// This tells the homepage dashboard that Tahap 1 is fully completed!
+localStorage.setItem("quiz_lvl1_complete", "true");            
+if (currentQuestionIndex >= currentQuizQuestions.length) {
+                // Quiz end layout
+                document.getElementById("arabic-word").style.display = "none";
+                document.getElementById("options-container").style.display = "none";
+                document.getElementById("question-number").innerText = "Sesi Penilaian Selesai!";
+                
+                const scoreBox = document.getElementById("score-box");
+                scoreBox.style.display = "block";
+                scoreBox.innerHTML = `Hebat! Anda dapat skor <strong>${score} / ${currentQuizQuestions.length}</strong>.<br><br>
+                <button onclick="initQuiz()" style="background: var(--primary-color); color:white; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:bold;">Cuba Set Soalan Rawak Baru 🔄</button>`;
+                return;
+            }
+
+            document.getElementById("arabic-word").style.display = "block";
+            document.getElementById("options-container").style.display = "grid";
+
+            const currentData = currentQuizQuestions[currentQuestionIndex];
+            document.getElementById("question-number").innerText = `Soalan ${currentQuestionIndex + 1} daripada ${currentQuizQuestions.length}`;
+            document.getElementById("arabic-word").innerText = currentData.word;
+
+            // Generate answer options (1 correct answer + 3 random incorrect choices)
+            const incorrectChoices = quranDictionary
+                .filter(item => item.malay !== currentData.malay)
+                .map(item => item.malay)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+
+            const allOptions = [currentData.malay, ...incorrectChoices].sort(() => 0.5 - Math.random());
+            const correctIndex = allOptions.indexOf(currentData.malay);
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            allOptions.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.classList.add("option-btn");
+                button.innerText = option;
+                button.onclick = () => checkAnswer(index, correctIndex, button);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex, clickedButton) {
+            const allButtons = document.getElementById("options-container").querySelectorAll(".option-btn");
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                clickedButton.classList.add("correct");
+                score++;
+            } else {
+                clickedButton.classList.add("wrong");
+                allButtons[correctIndex].classList.add("correct");
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1800);
+        }
+
+        // Bootstrapping page events
+        window.onload = () => {
+            renderTable();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>

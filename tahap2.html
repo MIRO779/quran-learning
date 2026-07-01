@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahap 2: Konjugasi Kata Kerja - Celik Arab</title>
+    <style>
+        :root {
+            --primary-color: #1b4d3e;
+            --secondary-color: #d4af37;
+            --bg-body: #f9f9f9;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --border-color: #dddddd;
+            --success-color: #2e7d32;
+            --error-color: #c62828;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #2d7d5f;
+            --secondary-color: #f3c63f;
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav {
+            background-color: var(--primary-color);
+            padding: 15px 20px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        h1, h2 {
+            color: var(--primary-color);
+        }
+
+        .info-box {
+            background-color: #e8f0ec;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: #333; /* Keep readable in light accent */
+        }
+        [data-theme="dark"] .info-box {
+            background-color: #1a2e26;
+            color: var(--text-main);
+        }
+
+        .verb-selector-container {
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .verb-table th, .verb-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .verb-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Meiryo', sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: color 0.1s;
+        }
+        .arabic-text:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Quiz Styling */
+        .quiz-section {
+            background: var(--bg-body);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .quiz-arabic {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            margin: 15px 0;
+            color: var(--primary-color);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            background-color: #e8f0ec;
+        }
+        [data-theme="dark"] .option-btn:hover {
+            background-color: #1a2e26;
+        }
+
+        .option-btn.correct {
+            background-color: #e8f5e9;
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .option-btn.wrong {
+            background-color: #ffebee;
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">← Kembali ke Laman Utama</a>
+    </nav>
+
+    <div class="container">
+        <h1>Tahap 2: Formula Perubahan Kata Kerja (Fi'il Madhi)</h1>
+        
+        <div class="info-box">
+            <strong>Tips Interaktif:</strong> Klik pada mana-mana kalimah Arab di dalam jadual untuk mendengar sebutan yang betul! 🔊
+        </div>
+
+        <div class="verb-selector-container">
+            <label for="verb-select"><strong>Pilih Kata Dasar (Root Word):</strong></label>
+            <select id="verb-select" onchange="updateVerbTable()">
+                <!-- Populated by JS -->
+            </select>
+        </div>
+
+        <table class="verb-table">
+            <thead>
+                <tr>
+                    <th>Kata Kerja Arab</th>
+                    <th>Sebutan</th>
+                    <th>Pelaku (Ganti Nama)</th>
+                    <th>Maksud (Bahasa Melayu)</th>
+                </tr>
+            </thead>
+            <tbody id="verb-table-body">
+                <!-- Rows injected dynamically -->
+            </tbody>
+        </table>
+
+        <section class="quiz-section">
+            <h2>Cabaran Formula Tatabahasa ⚡</h2>
+            <p>Sistem menjana soalan konjugasi secara rawak daripada pangkalan data kata kerja:</p>
+            
+            <div id="quiz-box">
+                <span id="question-number">Soalan 1</span>
+                <span class="quiz-arabic" id="arabic-word">---</span>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Dynamic choices -->
+                </div>
+            </div>
+
+            <div class="score-display" id="score-box"></div>
+        </section>
+
+        <a href="index.html" class="back-btn">← Selesai, Kembali ke Menu</a>
+    </div>
+
+    <script>
+        const pronounRules = [
+            { suffix: "َ", translit: "a", pronoun: "Dia (Sorg Lelaki)", meaning: "telah [ACTION]" },
+            { suffix: "ُوا", translit: "uu", pronoun: "Mereka (Ramai)", meaning: "mereka telah [ACTION]" },
+            { suffix: "ْتَ", translit: "ta", pronoun: "Kamu (Sorg Lelaki)", meaning: "kamu telah [ACTION]" },
+            { suffix: "ْتُمْ", translit: "tum", pronoun: "Kamu Semua", meaning: "kamu semua telah [ACTION]" },
+            { suffix: "ْتُ", translit: "tu", pronoun: "Saya", meaning: "saya telah [ACTION]" },
+            { suffix: "ْنَا", translit: "naa", pronoun: "Kami / Kita", meaning: "kami telah [ACTION]" }
+        ];
+
+        const rootVerbs = [
+            { rootAr: "فَعَل", rootEn: "Fa'al", meaning: "melakukan" },
+            { rootAr: "كَتَب", rootEn: "Katab", meaning: "menulis" },
+            { rootAr: "جَعَل", rootEn: "Ja'al", meaning: "menjadikan" }
+        ];
+
+        // Native Browser Text-to-Speech Engine
+        function playAudio(text) {
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'ar-SA';
+            window.speechSynthesis.speak(msg);
+        }
+
+        function initPage() {
+            // Apply theme configuration dynamically from homepage selection
+            const savedTheme = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+
+            const select = document.getElementById("verb-select");
+            select.innerHTML = rootVerbs.map((v, idx) => `<option value="${idx}"> ${v.rootAr}َ (${v.meaning.toUpperCase()})</option>`).join("");
+            
+            updateVerbTable();
+            initQuiz();
+        }
+
+        function updateVerbTable() {
+            const selectedIdx = document.getElementById("verb-select").value;
+            const currentVerb = rootVerbs[selectedIdx];
+            const tbody = document.getElementById("verb-table-body");
+            tbody.innerHTML = "";
+
+            pronounRules.forEach(rule => {
+                const isBase = rule.suffix === "َ";
+                const baseRoot = currentVerb.rootAr;
+                
+                let combinedArabic = isBase ? `${baseRoot}${rule.suffix}` : `${baseRoot.slice(0,-1)}ْ${baseRoot.slice(-1)}${rule.suffix}`;
+                let combinedTranslit = `${currentVerb.rootEn}${rule.translit}`;
+                let finalMeaning = rule.meaning.replace("[ACTION]", currentVerb.meaning);
+
+                tbody.innerHTML += `<tr>
+                    <td class="arabic-text" onclick="playAudio('${combinedArabic}')">${combinedArabic} 🔊</td>
+                    <td><strong>${combinedTranslit}</strong></td>
+                    <td><span style="color: var(--text-main); opacity: 0.8;">${rule.pronoun}</span></td>
+                    <td><strong>${finalMeaning}</strong></td>
+                </tr>`;
+            });
+        }
+
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function initQuiz() {
+            quizQuestions = [];
+            rootVerbs.forEach(v => {
+                pronounRules.forEach(rule => {
+                    const isBase = rule.suffix === "َ";
+                    let combinedArabic = isBase ? `${v.rootAr}${rule.suffix}` : `${v.rootAr.slice(0,-1)}ْ${v.rootAr.slice(-1)}${rule.suffix}`;
+                    let finalMeaning = rule.meaning.replace("[ACTION]", v.meaning);
+                    
+                    quizQuestions.push({ arabic: combinedArabic, correctAnswer: finalMeaning });
+                });
+            });
+
+            quizQuestions.sort(() => 0.5 - Math.random());
+            quizQuestions = quizQuestions.slice(0, 5);
+            currentQuestionIndex = 0;
+            score = 0;
+
+            document.getElementById("quiz-box").style.display = "block";
+            document.getElementById("score-box").style.display = "none";
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                document.getElementById("arabic-word").style.display = "none";
+                document.getElementById("options-container").style.display = "none";
+                document.getElementById("question-number").innerText = "Sesi Selesai!";
+                
+                // SAVE COMPLETION STATE HERE
+                localStorage.setItem("quiz_lvl2_complete", "true");
+
+                const scoreBox = document.getElementById("score-box");
+                scoreBox.style.display = "block";
+                scoreBox.innerHTML = `Hebat! Skor anda: <strong>${score} / ${quizQuestions.length}</strong>.<br><br>
+                <button onclick="initQuiz()" style="background: var(--primary-color); color:white; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:bold;">Jana Set Soalan Baru 🔄</button>`;
+                return;
+            }
+
+            document.getElementById("arabic-word").style.display = "block";
+            document.getElementById("options-container").style.display = "grid";
+
+            const currentData = quizQuestions[currentQuestionIndex];
+            document.getElementById("question-number").innerText = `Soalan ${currentQuestionIndex + 1} daripada ${quizQuestions.length}`;
+            document.getElementById("arabic-word").innerText = currentData.arabic;
+
+            const badChoices = [];
+            rootVerbs.forEach(v => {
+                pronounRules.forEach(r => {
+                    const choice = r.meaning.replace("[ACTION]", v.meaning);
+                    if (choice !== currentData.correctAnswer && !badChoices.includes(choice)) {
+                        badChoices.push(choice);
+                    }
+                });
+            });
+
+            badChoices.sort(() => 0.5 - Math.random());
+            const selectedBadChoices = badChoices.slice(0, 3);
+            const allOptions = [currentData.correctAnswer, ...selectedBadChoices].sort(() => 0.5 - Math.random());
+            const correctIndex = allOptions.indexOf(currentData.correctAnswer);
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            allOptions.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.classList.add("option-btn");
+                button.innerText = option;
+                button.onclick = () => checkAnswer(index, correctIndex, button);
+                container.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex, clickedButton) {
+            const buttons = document.getElementById("options-container").querySelectorAll(".option-btn");
+            buttons.forEach(b => b.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                clickedButton.classList.add("correct");
+                score++;
+            } else {
+                clickedButton.classList.add("wrong");
+                buttons[correctIndex].classList.add("correct");
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1800);
+        }
+
+        window.onload = initPage;
+    </script>
+</body>
+</html>
